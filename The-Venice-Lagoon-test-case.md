@@ -49,13 +49,13 @@ Next come the physics:
 
         isalt  = 1      salref = 30     shpar  = 0.1
         itemp  = 1      temref = 25     thpar  = 0.1
-
-        itvd   = 2      itvdv  = 1
-
-        nadist = 3
-
-        nzadapt = 0
 &end
+````
+The numerics:
+````
+        itvd   = 2      itvdv  = 1
+        nadist = 3
+        nzadapt = 0
 ````
 You can finally run the code:
 ````
