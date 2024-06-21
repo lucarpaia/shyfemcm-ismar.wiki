@@ -20,7 +20,7 @@ Next come the para section. We start by providing the initial and final time of 
 
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
-Nest we move to the outputs frequency. For output file it is 
+Nest we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
 ````
         itmout = '2014-01-01'   idtout = '1h'
         itmext = '2014-01-01'   idtext = '5m'
@@ -64,6 +64,7 @@ $levels
         12 14 16 20 24 28 32 36 40
 $end
 ````
+
 You can finally run the code:
 ````
 shyfem venlag.str
