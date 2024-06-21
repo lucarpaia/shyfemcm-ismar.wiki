@@ -3,7 +3,7 @@ S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 
 
 Let's start with the mesh.
 
-We have to prepare the ````str```` file. 
+We have to prepare the ````str```` file. We start with 
 
 You can finally run the code:
 
