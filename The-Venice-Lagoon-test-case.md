@@ -5,8 +5,8 @@ Let's start with creating the test case folder. We create a few subdirectories t
 ````
 mkdir venice_lagoon
 cd venice_lagoon
-mkdir grid
-mkdir input_data
+mkdir GRID
+mkdir INPUT
 ````
 Concerning the executable either you 
 We have to prepare the ````str```` file. A minimal file will be shown here, you can try to modify it and test different physical and numerical options. The str file should always start with a long simulation name and a short one. The short one is then used to name the output files. The grid must be provided here:
