@@ -32,7 +32,7 @@ The next are the numerical timestepping options, crucial for stability. The Cour
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
 ````
-We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include horizontal and vertical non-linear advection in the momementum equation:
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include horizontal and vertical non-linear advection in the momentum equation:
 ````
         ilin   = 0      itlin  = 0      iclin  = 0
         ihwadv = 1
