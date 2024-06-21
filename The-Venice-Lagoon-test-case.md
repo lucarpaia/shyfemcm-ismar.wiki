@@ -75,7 +75,29 @@ $levels
         12 14 16 20 24 28 32 36 40
 $end
 ````
+Then the boundaries:
+````
+$bound1     ---- chioggia ----
+        kbound = 150 173 172 151
+        ampli = 0.40  period = 43200.  phase = 32400.  zref = 0.
+        salt   = 35.
+        temp   = 25.0
+$end
 
+$bound2    ---- malamocco ----
+        kbound = 4311 4315 4314 4309
+        ampli = 0.40  period = 43200.  phase = 32400.  zref = 0.
+        salt   = 35.
+        temp   = 25.0
+$end
+
+$bound3   ---- lido ----
+        kbound = 2750 2757 2758 2751
+        ampli = 0.40  period = 43200.  phase = 32400.  zref = 0.
+        salt   = 35.
+        temp   = 25.0
+$end
+````
 You can finally run the code:
 ````
 shyfem venlag.str
