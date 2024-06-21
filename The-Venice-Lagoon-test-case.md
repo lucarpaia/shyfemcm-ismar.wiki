@@ -57,6 +57,13 @@ The numerics:
         nadist = 3
         nzadapt = 0
 ````
+The next section is:
+````
+$levels
+        1.0 1.5 2.0 2.5 3.0
+        4 5 6 8 9 10 12 14 16 20 24 28 32 36 40
+$end
+````
 You can finally run the code:
 ````
 shyfem venlag.str
