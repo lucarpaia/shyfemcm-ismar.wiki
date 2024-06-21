@@ -57,7 +57,7 @@ The numerics:
         nadist = 3
         nzadapt = 0
 ````
-The next section is:
+The next section is the level one. Here we specify the $z-$vertical grid.
 ````
 $levels
         1.0 1.5 2.0 2.5 3.0
