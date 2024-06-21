@@ -3,10 +3,15 @@ S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 
 
 Let's start with the mesh.
 
-We have to prepare the ````str```` file. We start with 
-
+We have to prepare the ````str```` file. A minimal file will be shown here, you can try to modify it and test different physical and numerical options.
+````
+$title
+        venice_lagoon
+        venlag
+        GRID/venlag62
+$end
+````
 You can finally run the code:
-
 ````
 shyfem venlag.str
 ````
