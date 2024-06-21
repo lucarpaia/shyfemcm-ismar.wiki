@@ -75,8 +75,7 @@ $levels
         12 14 16 20 24 28 32 36 40
 $end
 ````
-Then comes the boundary conditions section. One section for each open boundary is necessary. Array containing the node numbers that are part of the
-open boundary.
+Then comes the boundary conditions section. The Venice lagoon is connected to the open sea through three inlets, from south to north: the Chioggia, Malamocco and Lido inlet.  One section for each open boundary is necessary. The first row contains the array containing the node numbers that are part of the open boundary. The tide is imposed with a sinusoidal oscillation of the water level that mimics a M2 tide with a typical amplitude occurring in the north Adriatic Sea. Salinity and temperature values are also typical of the summer period in the north Adriatic:
 ````
 $bound1     ---- chioggia ----
         kbound = 150 173 172 151
@@ -103,5 +102,5 @@ You can finally run the code:
 ````
 shyfem venlag.str
 ````
-The code should take some minute. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodyanamics file with the ````venlag.ts.shy```` tracers.
+The code should take some minute. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file with the ````venlag.ts.shy```` tracers.
  
