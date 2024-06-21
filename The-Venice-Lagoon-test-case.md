@@ -6,7 +6,5 @@ Let's start with the mesh.
 We can finally run the code:
 
 ````
-```
 shyfem venlag.str
-```
 ````
