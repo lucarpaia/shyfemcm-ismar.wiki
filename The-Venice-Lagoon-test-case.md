@@ -25,10 +25,11 @@ Nest we move to the outputs frequency. For output file it is
         itmout = '2014-01-01'   idtout = '1h'
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
-
+````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
+
 
         ilin   = 0      itlin  = 0      iclin  = 0
         ihwadv = 1
