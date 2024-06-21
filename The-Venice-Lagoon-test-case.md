@@ -26,14 +26,19 @@ Nest we move to the outputs frequency. For output file it is
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
 ````
+The nest are the numerical timestepping options, crucial for stability:
+````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
-
-
+````
+We move to the the terms:
+````
         ilin   = 0      itlin  = 0      iclin  = 0
         ihwadv = 1
-
+````
+Next come the physics:
+````
         ireib  = 2      czdef  = 36
         dragco = 2.5e-3 iwtype = 3
 
