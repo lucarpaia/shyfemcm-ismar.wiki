@@ -38,7 +38,9 @@ Nest we move to the outputs frequency. Since the output files may become very la
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
 ````
-The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. We take them equal as in the original reference [Casulli,92] with a value slightly larger then 1/2. 
+The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a
+semi-implicit method for three-dimensional shallow water flow,
+Comput. Math. Appl, 1992) with a value slightly larger then 1/2. 
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
