@@ -11,6 +11,43 @@ $title
         GRID/venlag62
 $end
 ````
+Next come the para section:
+````
+&para
+
+        date   = '2014-01-01'   time   = 0
+        idt    = '1m'           idtmin = 0.1
+
+        itanf  = '2014-01-01'   itend  = '2014-01-02'
+        itmout = '2014-01-01'   idtout = '1h'
+        itmext = '2014-01-01'   idtext = '5m'
+        itmcon = '2014-01-01'   idtcon = '1h'
+
+        itsplt = 2      coumax = 0.9    idtsyn = '15m'
+        ampar  = 0.60   azpar  = 0.60   atpar = 1.0
+        aapar  = 0.
+
+        ilin   = 0      itlin  = 0      iclin  = 0
+        ihwadv = 1
+
+        ireib  = 2      czdef  = 36
+        dragco = 2.5e-3 iwtype = 3
+
+        href   = 0.0    ilytyp = 3      hlvmin = 0.5
+
+        iturb  = 1      ibarcl = 1      ievap  = 1
+        iheat  = 6      hdecay = 2      botabs = 0
+
+        isalt  = 1      salref = 30     shpar  = 0.1
+        itemp  = 1      temref = 25     thpar  = 0.1
+
+        itvd   = 2      itvdv  = 1
+
+        nadist = 3
+
+        nzadapt = 0
+&end
+````
 You can finally run the code:
 ````
 shyfem venlag.str
