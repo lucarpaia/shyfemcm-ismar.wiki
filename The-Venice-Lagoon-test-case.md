@@ -3,7 +3,7 @@ S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 
 
 Let's start with the mesh.
 
-We have to prepare the ````str```` file. A minimal file will be shown here, you can try to modify it and test different physical and numerical options.
+We have to prepare the ````str```` file. A minimal file will be shown here, you can try to modify it and test different physical and numerical options. The str file should always start with a long simulation name and a short one. The short one is then used to name the output files. The grid must be provided here:
 ````
 $title
         venice_lagoon
