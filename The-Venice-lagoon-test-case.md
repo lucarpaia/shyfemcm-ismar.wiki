@@ -45,22 +45,22 @@ The next are the numerical timestepping options, crucial for stability. The Cour
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
 ````
-We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation:
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting   ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````.
 ````
         ilin   = 0      iclin  = 0
+        ibarcl = 1
+        isalt  = 1      salref = 30     shpar  = 0.1
+        itemp  = 1      temref = 25     thpar  = 0.1
 ````
-Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind forcing formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````.
+Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind forcing formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Then, since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed and this is computed with the COARE3 formula.
 ````
         ireib  = 2      czdef  = 36
         iwtype = 3      dragco = 2.5e-3
 
+        iheat  = 6      hdecay = 2      botabs = 0
         href   = 0.0    ilytyp = 3      hlvmin = 0.5
 
-        iturb  = 1      ibarcl = 1      ievap  = 1
-        iheat  = 6      hdecay = 2      botabs = 0
-
-        isalt  = 1      salref = 30     shpar  = 0.1
-        itemp  = 1      temref = 25     thpar  = 0.1
+        iturb  = 1      ievap  = 1
 ````
 We complete the para section with simple numerics. We specify first-order upwind schemes for the horizontal and vertical momentum advection and second-order TVD schemes for the tracers, both in the horizontal and in the vertical. Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation: 
 ````
