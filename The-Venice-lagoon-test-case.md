@@ -23,24 +23,22 @@ $title
         GRID/venlag62
 $end
 ````
-Next come the para section. We start by providing the initial and final time of the simulation as well as the timestep:
+Next come the para section. We start by providing the initial and final time of the simulation as well as the timestep taken to 60 seconds:
 ````
 &para
 
         date   = '2014-01-01'   time   = 0
         idt    = '1m'           idtmin = 0.1
-
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
-Nest we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
+Next we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
 ````
         itmout = '2014-01-01'   idtout = '1h'
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
 ````
-The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a
-semi-implicit method for three-dimensional shallow water flow,
-Comput. Math. Appl, 1992) with a value slightly larger then 1/2. 
+The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. A zero weight value means explicit scheme for that term, a value of one means an implicit scheme. We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a
+semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter. Regarding vertical advection, right now momentum vertical advection is only explicit and tracer vertical advection is set to explicit if you use high  order scheme:
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
