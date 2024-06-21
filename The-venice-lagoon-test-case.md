@@ -2,3 +2,5 @@ The Venice Lagoon is characterized by a complex system of shallow areas subjecte
 S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 7842 triangular elements and 4359 nodes is used. This grid however is capable of representing the main channels and islands where smaller elements are placed. We will see how to create the test case, to run it and to postprocess it.
 
 Let's start with the mesh.
+
+We can finally run the code:
