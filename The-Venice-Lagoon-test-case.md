@@ -32,10 +32,9 @@ The next are the numerical timestepping options, crucial for stability. The Cour
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
 ````
-We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include horizontal and vertical non-linear advection in the momentum equation:
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation:
 ````
-        ilin   = 0      itlin  = 0      iclin  = 0
-        ihwadv = 1
+        ilin   = 0      iclin  = 0
 ````
 Next come the physics:
 ````
@@ -49,13 +48,14 @@ Next come the physics:
 
         isalt  = 1      salref = 30     shpar  = 0.1
         itemp  = 1      temref = 25     thpar  = 0.1
-&end
 ````
-The numerics:
+We complete the para section with simple numerics. We specify first-order upwind schemes for the horizontal and vertical momentum advection and second-order TVD schemes for the tracers, both in the horizontal and in the vertical. Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation: 
 ````
+        itlin = 0       ihwadv = 1
         itvd   = 2      itvdv  = 1
         nadist = 3
         nzadapt = 0
+&end
 ````
 The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
 ````
