@@ -11,7 +11,7 @@ $title
         GRID/venlag62
 $end
 ````
-Next come the para section:
+Next come the para section. We start by providing the initial and final time of the simulation as well as the timestep:
 ````
 &para
 
@@ -19,6 +19,9 @@ Next come the para section:
         idt    = '1m'           idtmin = 0.1
 
         itanf  = '2014-01-01'   itend  = '2014-01-02'
+````
+Nest we move to the outputs frequency. For output file it is 
+````
         itmout = '2014-01-01'   idtout = '1h'
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
