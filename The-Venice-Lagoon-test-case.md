@@ -8,9 +8,11 @@ cd venice_lagoon
 mkdir GRID
 mkdir INPUT
 ````
-Concerning the executable either you have the shyfem exectuable commands available from anywhere in your system or you can do a symbolic link to them. 
+Concerning the executable either you have the shyfem exectuable commands available from anywhere in your system or you can do a symbolic link to them:
 ````
-ok
+ln -s /path/to/shyfem/fembin/shyfem shyfem
+ln -s /path/to/shyfem/fembin/shyplot shyplot
+ln -s /path/to/shyfem/fembin/shyelab shyelab
 ````
 We have to prepare the ````str```` file. A minimal file will be shown here, you can try to modify it and test different physical and numerical options. The str file should always start with a long simulation name and a short one. The short one is then used to name the output files. The grid must be provided here:
 ````
