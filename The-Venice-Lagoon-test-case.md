@@ -4,3 +4,9 @@ S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 
 Let's start with the mesh.
 
 We can finally run the code:
+
+````
+```
+shyfem venlag.str
+```
+````
