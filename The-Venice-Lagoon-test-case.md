@@ -57,11 +57,11 @@ The numerics:
         nadist = 3
         nzadapt = 0
 ````
-The next section is the level one. Here we specify the $z-$vertical grid.
+The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
 ````
 $levels
-        1.0 1.5 2.0 2.5 3.0
-        4 5 6 8 9 10 12 14 16 20 24 28 32 36 40
+        1 2 3 4 5 6 8 9 10 
+        12 14 16 20 24 28 32 36 40
 $end
 ````
 You can finally run the code:
