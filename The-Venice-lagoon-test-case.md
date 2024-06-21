@@ -51,7 +51,7 @@ We move to the model, with a series of parameters that activate/deactivate certa
         isalt  = 1      salref = 30     shpar  = 0.1
         itemp  = 1      temref = 25     thpar  = 0.1
 ````
-Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind forcing formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a data section that we will see later. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section.
+Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section.
 ````
         ireib  = 2      czdef  = 36
         iwtype = 3      dragco = 2.5e-3
@@ -105,12 +105,12 @@ $extra
         2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
 $end
 ````
-The last section is to set external files. Her
+The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover ...
 ````
 $name
-        gotmpa = 'INPUT/gotmturb.nml'
         wind   = 'INPUT/wind_noWind.dat'
         qflux  = 'INPUT/heat_idealSummer.dat'
+        gotmpa = 'INPUT/gotmturb.nml'
 $end
 ````
 You can finally run the code:
