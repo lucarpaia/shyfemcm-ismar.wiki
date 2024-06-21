@@ -26,13 +26,13 @@ Nest we move to the outputs frequency. For output file it is
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
 ````
-The nest are the numerical timestepping options, crucial for stability:
+The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. We take them equal as in the original reference [Casulli,92] with a value slightly larger then 1/2. 
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60   atpar = 1.0
         aapar  = 0.
 ````
-We move to the the terms:
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include horizontal and vertical non-linear advection in the momementum equation:
 ````
         ilin   = 0      itlin  = 0      iclin  = 0
         ihwadv = 1
