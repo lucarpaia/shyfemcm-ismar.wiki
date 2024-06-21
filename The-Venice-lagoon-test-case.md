@@ -1,7 +1,7 @@
 The Venice lagoon is characterized by a complex system of shallow areas subjected to wet-dry processes (the average basin depth is of the order of 1 m) and deeper channels (maximum depth around 15 m). We simulate a summer period when the strong diurnal heating sums up river runoff and make the lagoon less dense than the sea-water entering from the inlets. The flow is mainly driven by the tidal currents that transport water masses with different densities along the lagoon channels. The deeper channels can experience surface stratification during summer. In this test, the lagoon is forced with analytical functions representative of a calm summer period characterized by strong solar radiation. At the inlets, the lagoon is forced with a semi-diurnal tidal signal with amplitude 0.4 m and period 12 hours, sea-water at T = 25 C and S = 35 PSU. The lagoon is initialized with constant temperature T = 25 C and salinity
 S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 7842 triangular elements and 4359 nodes is used. This grid however is capable of representing the main channels and islands where smaller elements are placed. 
 
-We will see how to create a minimal simulation with the full model and physics but with idealized forcing data. We then run it and see how to postprocess and plot the results.
+We will see how to create a minimal simulation for a limited-area simulation, with the full multi-layer shallow water model, with simple physics and with idealized forcing conditions. We then run it and see how to postprocess and plot the results.
 
 Let's start with creating the test case folder. We create a few subdirectories to better organize the different files needed.
 ````
@@ -49,10 +49,10 @@ We move to the model, with a series of parameters that activate/deactivate certa
 ````
         ilin   = 0      iclin  = 0
 ````
-Next come the physics:
+Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind forcing formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````.
 ````
         ireib  = 2      czdef  = 36
-        dragco = 2.5e-3 iwtype = 3
+        iwtype = 3      dragco = 2.5e-3
 
         href   = 0.0    ilytyp = 3      hlvmin = 0.5
 
@@ -104,6 +104,14 @@ The next section equip the simulation with several gauge stations that can recor
 ````
 $extra
         2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
+$end
+````
+The last section is to set external files. Her
+````
+$name
+        gotmpa = 'INPUT/gotmturb.nml'
+        wind   = 'INPUT/wind_noWind.dat'
+        qflux  = 'INPUT/heat_idealSummer.dat'
 $end
 ````
 You can finally run the code:
