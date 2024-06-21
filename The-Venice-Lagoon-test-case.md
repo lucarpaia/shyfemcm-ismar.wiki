@@ -3,8 +3,10 @@ S = 30 PSU. The simulation lasts ten days. A coarse horizontal grid made out of 
 
 Let's start with the mesh.
 
-We can finally run the code:
+You can finally run the code:
 
 ````
 shyfem venlag.str
 ````
+The code should take some minute. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodyanamics file with the ````venlag.ts.shy```` tracers.
+ 
