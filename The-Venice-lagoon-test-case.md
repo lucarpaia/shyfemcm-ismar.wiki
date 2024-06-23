@@ -49,8 +49,8 @@ The next are the numerical timestepping options, crucial for stability. The Cour
 semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter. Regarding vertical advection, right now momentum vertical advection is only explicit and tracer vertical advection is set to explicit if you use high  order scheme:
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
-        ampar  = 0.60   azpar  = 0.60   atpar = 1.0
-        aapar  = 0.
+        ampar  = 0.60   azpar  = 0.60
+        atpar = 1.0     aapar  = 0.
 ````
 We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting   ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````.
 ````
