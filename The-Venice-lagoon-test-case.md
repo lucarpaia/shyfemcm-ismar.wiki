@@ -35,7 +35,6 @@ $end
 Next come the para section. We start by providing the initial and final time of the simulation as well as the timestep taken to 60 seconds:
 ````
 &para
-
         date   = '2014-01-01'   time   = 0
         idt    = '1m'           idtmin = 0.1
         itanf  = '2014-01-01'   itend  = '2014-01-02'
