@@ -9,7 +9,7 @@ cd venice_lagoon
 mkdir GRID
 mkdir INPUT
 ````
-Concerning the executable, either you have the shyfem executable commands already available from anywhere in your system or you can do a symbolic link to them. The three executable that we need to run, postprocess and plot the results are the following: 
+Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The three executables that we need respectively to run, postprocess and plot the results are the following: 
 ````
 ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
