@@ -129,5 +129,13 @@ You can finally run the code:
 ````
 shyfem venlag.str
 ````
-The code should take some minute. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file with the ````venlag.ts.shy```` tracers.
- 
+The run should take some minutes. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file with the ````venlag.ts.shy```` tracers.
+
+We can quickly plot the solution with the ````shyplot```` command. Let's have a look to it:
+````
+shyplot -h
+````
+the varid option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity)
+````
+shyplot -varid 1 venlag.hydro.shy  apn_venice_lagoon.str
+````
