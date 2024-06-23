@@ -11,11 +11,14 @@ mkdir INPUT
 ````
 In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorial. Instead both the grid and the data files are provided in the ````test_case```` directory. We can concentrate only on the simulation settings and the postprocessing. Please copy both the grid file and all input data files.
 ````
-cp /path/to/shyfem/test_case/venice_lagoon/GRID/* GRID/.
-cp /path/to/shyfem/test_case/venice_lagoon/INPUT/* INPUT/.
+cp /path/to/shyfem/testcases/examples/venice_lagoon/GRID/* GRID/.
+cp /path/to/shyfem/testcases/examples/venice_lagoon/INPUT/* INPUT/.
 ````
-You can inspect the SHYFEM grid with ...
-Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The three executables that we need respectively to run, postprocess and plot the results are the following: 
+You can visualize the mesh with the associated bathymetry thanks to the ````grid```` command. 
+````
+grid -fc7 GRID/venlag.grd
+````
+Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The three executables that we need respectively to run, postprocess and plot the results are the following:
 ````
 ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
