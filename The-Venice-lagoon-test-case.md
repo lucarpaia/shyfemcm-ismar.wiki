@@ -188,11 +188,16 @@ shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ![Screenshot from 2024-06-24 09-45-01](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/67010fe5-b466-400e-946c-a7ca7ba6d94b)
 
 
-It can be useful to transfrom the output the regular NETCDF format. For this you can use the ````shyelab```` command with ````-outformat nc```` that ask for a netcdf file. Of course SHYFEM is unstructured and an interpolation on a regular grid will be performed. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m which is a compromise between accuracy and size of the output file.
+It can be useful to transfrom the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
 ````
 shyelab -outformat nc -reg 200 hydro.hydro.shy
 ````
-and
+and check that a file named ````out.nc```` is created. Similarly we can create a netcdf for the salinity:
 ````
 shyelab -outformat nc -reg 200 ts.hydro.shy
 ````
+Finally we show how to postprocess the gauge files. Again ````shyelab```` creates you text file with the solution recorderd at the different stations: 
+````
+shyelab -split venlag.ext
+````
+You can then visualize them with your favourite plotter. Here an example:
