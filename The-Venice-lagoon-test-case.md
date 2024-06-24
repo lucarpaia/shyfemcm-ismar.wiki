@@ -4,13 +4,14 @@ We will see how to create a minimal simulation for this limited-area model. We w
 
 ## Compilation options
 
-For this test no specific library is needed during the compilation. Thanks to its semi-implicit timestepping, SHYFEM is quite fast for such a coarse resolution and we do not need MPI to speed up the simulation. The standard options in the ````Rules.make```` file are just fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the NETCDF library installed somewhere in your system. Set ````NETCDF = true````, always in the ````Rules.make```` file. Normally the place where the NETCDF files reside can be found automatically. However, if the libraries are in some non standard place the directory where the netcdf file (include and libraries) reside must also be  indicated. You can normally find the directory by one of the following commands:
+For this test no specific library is needed during the compilation. Thanks to its semi-implicit timestepping, SHYFEM is quite fast for such a coarse resolution and we do not need MPI to speed up the simulation. The standard options in the ````Rules.make```` file are just fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the NETCDF library installed somewhere in your system. In the ````Rules.make```` file, set ````NETCDF = true```` and specify in ````NETCDFDIR```` the place where the NETCDF files reside. Normally this can can be found automatically. However, if the libraries are in some non standard place the directory where the NETCDF file (include and libraries) reside must also be  indicated. You can normally find the directory by one of the following commands:
 ````
 ldconfig -p | grep libnetcdff
 whereis libnetcdff
 locate libnetcdff.a
 ````
- 
+Append the result in ````NETCDFDIR````
+
 ## Test directory and data
 
 Once you have compiled we create the test case in a separate folder. We create a few subdirectories to better organize the different files needed:
