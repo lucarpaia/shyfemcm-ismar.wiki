@@ -170,13 +170,13 @@ You can finally run the code:
 ````
 shyfem venlag.str
 ````
-The run should take some minutes. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file with the ````venlag.ts.shy```` tracers.
+The run should take some minutes. Wait for the simulation end and check if the output files have been correctly written. You should have an hydrodynamics file ````venlag.hydro.shy```` that contains water levels and currents and a thermodynamics file ````venlag.ts.shy```` with the tracers.
 
 We can quickly plot the solution with the ````shyplot```` command. Let's have a look to it:
 ````
 shyplot -h
 ````
-the ````varid```` option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis for the salinity and inferno for the temperture field.
+the ````varid```` option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
 ````
 shyplot -varid 2 layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
@@ -187,7 +187,6 @@ shyplot -varid 11 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
 shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
-We have plotted in the figure the surface circu
 
 ![Screenshot from 2024-06-24 11-54-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/62c8c297-ef24-4a6d-84e0-5b4f63bebbb9)
 
