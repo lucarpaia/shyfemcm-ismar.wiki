@@ -142,3 +142,4 @@ shyplot -varid 1 venlag.hydro.shy  apn_venice_lagoon.str
 Let's see the result:
 
 ![Screenshot from 2024-06-24 09-45-38](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/cadf08eb-f253-4160-8132-d84f18287619)
+![Screenshot from 2024-06-24 09-45-01](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/67010fe5-b466-400e-946c-a7ca7ba6d94b)
