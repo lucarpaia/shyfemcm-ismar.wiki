@@ -10,7 +10,7 @@ ldconfig -p | grep libnetcdff
 whereis libnetcdff
 locate libnetcdff.a
 ````
-Append the result to ````NETCDFDIR```` in the ````Rules.make```` file.
+Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then compile SHYFEM.
 
 ## Test directory and data
 
