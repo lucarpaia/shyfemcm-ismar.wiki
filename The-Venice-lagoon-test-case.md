@@ -62,7 +62,7 @@ $title
         GRID/venlag62
 $end
 ````
-Next come the para section. We start by providing the initial and final dates of the simulation as well as the timestep taken to 60 seconds which is an estimate computed from $\Delta t=\Delta x$.
+Next come the para section. We start by providing the initial and final dates of the simulation as well as the timestep taken to 60 seconds which is an estimate computed from $\Delta t=\frac{\Delta x}{||\boldsymbol{u}||}$.
 ````
 &para
         date   = '2014-01-01'   time   = 0
