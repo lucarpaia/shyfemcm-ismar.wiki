@@ -54,7 +54,11 @@ The main task of this routine is the optimization of the internal numbering of t
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. Please copy the configuration file into the test case directory:
+````
+cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
+````
+Let's have a look to it. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
 $title
         venice_lagoon
