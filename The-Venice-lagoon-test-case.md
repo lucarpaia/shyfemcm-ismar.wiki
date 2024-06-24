@@ -135,11 +135,16 @@ We can quickly plot the solution with the ````shyplot```` command. Let's have a 
 ````
 shyplot -h
 ````
-the varid option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity)
+the ````varid```` option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis for the salinity and inferno for the temperture field.
 ````
-shyplot -varid 1 venlag.hydro.shy  apn_venice_lagoon.str
+shyplot -varid 2 layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
-Let's see the result:
+A pdf plot.ps is created. You can open it and visualize the result! Similarly we can plot salinity and temperature fields.
+````
+shyplot -varid 11 layer 1 venlag.ts.shy  apn_venice_lagoon.str
+shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
+````
+
 
 ![Screenshot from 2024-06-24 09-45-38](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/cadf08eb-f253-4160-8132-d84f18287619)
 ![Screenshot from 2024-06-24 09-45-01](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/67010fe5-b466-400e-946c-a7ca7ba6d94b)
