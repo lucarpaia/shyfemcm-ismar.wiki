@@ -26,15 +26,16 @@ In this first tutorial we do not learn how to create the mesh and the input data
 cp /path/to/shyfem/testcases/examples/venice_lagoon/GRID/* GRID/.
 cp /path/to/shyfem/testcases/examples/venice_lagoon/INPUT/* INPUT/.
 ````
-You can visualize the mesh with the associated bathymetry thanks to the ````grid```` command. 
-````
-grid -fc7 GRID/venlag.grd
-````
 Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The three executables that we need respectively to run, postprocess and plot the results are the following:
 ````
+ln -s /path/to/shyfem/fembin/grid grid
 ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
 ln -s /path/to/shyfem/fembin/shyplot shyplot
+````
+You can visualize the mesh with the associated bathymetry thanks to the ````grid```` command. 
+````
+grid -fc7 GRID/venlag.grd
 ````
 
 ## The configuration file
