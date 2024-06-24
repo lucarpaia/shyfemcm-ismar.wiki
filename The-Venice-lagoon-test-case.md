@@ -21,7 +21,7 @@ cd venice_lagoon
 mkdir GRID
 mkdir INPUT
 ````
-In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorial. Instead both the grid and the data files are provided in the ````test_case```` directory. We can concentrate only on the simulation settings and the postprocessing. Please copy both the grid file and all input data files.
+In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````testcases```` directory. We can concentrate only on the simulation settings and the postprocessing. Please copy both the grid file and all input data files.
 ````
 cp /path/to/shyfem/testcases/examples/venice_lagoon/GRID/* GRID/.
 cp /path/to/shyfem/testcases/examples/venice_lagoon/INPUT/* INPUT/.
