@@ -33,10 +33,11 @@ ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
 ln -s /path/to/shyfem/fembin/shyplot shyplot
 ````
-You can visualize the mesh with the associated bathymetry thanks to the ````grid```` command. 
+You can visualize the mesh with the associated bathymetry by running the ````grid```` command. 
 ````
 grid -fc7 GRID/venlag.grd
 ````
+By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics.
 
 ## The configuration file
 
