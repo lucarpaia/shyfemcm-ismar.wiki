@@ -62,25 +62,24 @@ $title
         GRID/venlag62
 $end
 ````
-Next come the para section. We start by providing the initial and final dates of the simulation as well as the timestep taken to 60 seconds which is an estimate computed from the horizontal advective CFL condition $\Delta t=\frac{\Delta x}{||\boldsymbol{u}||}$, with $\Delta x$ the typical edge length and ||\boldsymbol{u}|| the maximum expected current velocity.
+Next come the para section. We start by providing the initial and final dates of the simulation as well as the maximum timestep taken to 60 seconds.
 ````
 &para
         date   = '2014-01-01'   time   = 0
         idt    = '1m'           idtmin = 0.1
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
+The next are the numerical timestepping options, crucial for stability. An adaptive timestep is used with ````itsplt=2````. Remember that horizontal viscous and advective terms are always handled explicitly. The adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. The Courant number is taken safely less then 1. Next come the weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs). The weights for the transport term in the continuity equation is ````azpar```` and the one for the pressure term in the momentum equations is ````ampar````. A zero weight value means explicit scheme (discouraged for stability), a value of one means an implicit scheme (discouraged for accuracy). We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There are other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter with ````atpar = 1.0```` and  ````adpar = 1.0````. Regarding vertical advection, right now momentum vertical advection is only explicit and tracer vertical advection is set explicit ````aapar = 0.0````:
+````
+        itsplt = 2      coumax = 0.9    idtsyn = '15m'
+        ampar  = 0.60   azpar  = 0.60
+        atpar = 1.0     aapar  = 0.
+````
 Next we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
 ````
         itmout = '2014-01-01'   idtout = '1h'
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
-````
-The next are the numerical timestepping options, crucial for stability. The Courant number is taken safely less then 1. The weights of the semi-implicit scheme (the theta paramaters in the standard theta-method for solving ODEs) are ````ampar```` and ````azpar````. A zero weight value means explicit scheme for that term, a value of one means an implicit scheme. We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a
-semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter. Regarding vertical advection, right now momentum vertical advection is only explicit and tracer vertical advection is set to explicit if you use high  order scheme:
-````
-        itsplt = 2      coumax = 0.9    idtsyn = '15m'
-        ampar  = 0.60   azpar  = 0.60
-        atpar = 1.0     aapar  = 0.
 ````
 We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here that we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting   ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````.
 ````
