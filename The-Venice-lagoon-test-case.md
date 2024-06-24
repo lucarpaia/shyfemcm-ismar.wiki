@@ -179,11 +179,14 @@ A pdf plot.ps is created. You can open it and visualize the result! Similarly we
 ````
 shyplot -varid 11 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
+````
 shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
 
+
 ![Screenshot from 2024-06-24 09-45-38](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/cadf08eb-f253-4160-8132-d84f18287619)
 ![Screenshot from 2024-06-24 09-45-01](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/67010fe5-b466-400e-946c-a7ca7ba6d94b)
+
 
 It can be useful to transfrom the output the regular NETCDF format. For this you can use the ````shyelab```` command with ````-outformat nc```` that ask for a netcdf file. Of course SHYFEM is unstructured and an interpolation on a regular grid will be performed. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m which is a compromise between accuracy and size of the output file.
 ````
