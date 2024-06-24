@@ -81,7 +81,7 @@ The next are the numerical timestepping options, crucial for stability. An adapt
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60
-        atpar = 1.0     adpar  = 0.
+        atpar  = 1.0    adpar  = 0.
         aapar  = 0.
 ````
 Next we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
