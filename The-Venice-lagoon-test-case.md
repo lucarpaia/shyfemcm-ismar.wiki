@@ -88,19 +88,19 @@ Next we move to the outputs frequency. Since the output files may become very la
 We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here since we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting  ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````.
 ````
         ilin   = 0      iclin  = 0
-        ibarcl = 1
-        isalt  = 1      salref = 30     shpar  = 0.1
-        itemp  = 1      temref = 25     thpar  = 0.1
+        ibarcl = 1      isalt  = 1      itemp  = 1
 ````
-Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section. We can also add surface mass-flux (evaporation/precipitation). In this case no rain file will be given so precipitation is not included:
+Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. We can also add surface mass-flux (evaporation/precipitation). In this case no rain file will be given so precipitation is not included. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section. Horizontal diffusivity 
 ````
         ireib  = 2      czdef  = 36
         iwtype = 3      dragco = 2.5e-3
 
         iheat  = 6      hdecay = 2      botabs = 0
-        iturb  = 1
 
         ievap  = 1
+
+        iturb  = 1
+        shpar  = 0.1    thpar = 0.1
 ````
 We complete the para section with simple numerics. We specify first-order upwind schemes for the horizontal and vertical momentum advection and second-order TVD schemes for the tracers, both in the horizontal and in the vertical. Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
 hlvmin```` of the full z-layer, it is reconized as too small and it will add the last layer to the layer
@@ -112,12 +112,16 @@ above.
 
         ilytyp = 3      hlvmin = 0.5
         nzadapt = 0
+````
+Finally in the para section we give the initial condition. For our small semi-enclosed basin forced at the boundaries, the sea state will rapidly forget the initial state. Therefore the initial conditions, for a long-term integration will not play a crucial role. We initialized the water level and the current with a "lake at rest" state (constant water level and zero velocities). Nothing needs to be specified for the lake at rest. The tracers are initialized with constant values 
+````
+        salref = 30     temref = 25    
 &end
 ````
 The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
 ````
 $levels
-        1 2 3 4 5 6 8 9 10 
+        1 2 3 4 5 6 8 10 
         12 14 16 20 24 28 32 36 40
 $end
 ````
@@ -182,10 +186,11 @@ shyplot -varid 11 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
 shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
+We have plotted in the figure the surface circu
 
+![Screenshot from 2024-06-24 11-54-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/62c8c297-ef24-4a6d-84e0-5b4f63bebbb9)
 
-![Screenshot from 2024-06-24 09-45-38](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/cadf08eb-f253-4160-8132-d84f18287619)
-![Screenshot from 2024-06-24 09-45-01](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/67010fe5-b466-400e-946c-a7ca7ba6d94b)
+![Screenshot from 2024-06-24 11-54-19](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/ae1e9895-58e9-4604-9bdc-a20b8566be01)
 
 
 It can be useful to transfrom the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
@@ -201,3 +206,9 @@ Finally we show how to postprocess the gauge files. Again ````shyelab```` create
 shyelab -split venlag.ext
 ````
 You can then visualize them with your favourite plotter. Here an example:
+
+![plotGauge_saltG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/f2cb32c9-d6d5-4d0d-8064-a703dabb6448)
+![plotGauge_tempG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/0ee7ee3f-db8e-44b2-9191-7b2f144dace4)
+
+![plotGauge_saltG8](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/8df1376c-ae9a-40aa-87ce-666ae977a263)
+![plotGauge_tempG8](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/87ee1c14-256b-4a27-b0a9-47d985f6b3a5)
