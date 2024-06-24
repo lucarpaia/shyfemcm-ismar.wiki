@@ -54,7 +54,7 @@ The main task of this routine is the optimization of the internal numbering of t
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The configuration file should always start with a title section. Here we set a long name that describe the simulation name and a shorter one. The latter is then used to name the output files. The grid must be provided here:
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
 $title
         venice_lagoon
@@ -62,7 +62,7 @@ $title
         GRID/venlag62
 $end
 ````
-Next come the para section. We start by providing the initial and final time of the simulation as well as the timestep taken to 60 seconds:
+Next come the para section. We start by providing the initial and final dates of the simulation as well as the timestep taken to 60 seconds which is an estimate computed from $\Delta t=\Delta x$.
 ````
 &para
         date   = '2014-01-01'   time   = 0
