@@ -134,6 +134,9 @@ $name
         gotmpa = 'INPUT/gotmturb.nml'
 $end
 ````
+
+## Run and plotting
+
 You can finally run the code:
 ````
 shyfem venlag.str
