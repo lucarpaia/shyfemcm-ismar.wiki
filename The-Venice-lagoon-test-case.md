@@ -85,12 +85,14 @@ Next we move to the outputs frequency. Since the output files may become very la
         itmext = '2014-01-01'   idtext = '5m'
         itmcon = '2014-01-01'   idtcon = '1h'
 ````
-We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here since we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting  ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````.
+We move to the model, with a series of parameters that activate/deactivate certains term in the shallow water model. This can be useful in idealized studies but not here since we want to run the full model. So we set no linearizations in the mass equations and we include non-linear advection in the momentum equation. Density gradients between different water masses may be important in the lagoon. We thus include also the so-called "internal pressure gradient" term into the model by setting  ````ibarcl=1````. The density is computed from both salinity and temperature that are included into the model with ````itemp=1```` and ````isalt=1````. We activate also horizontal diffusivity for salinity and temperature with the horizontal diffusion parameter ````shpar```` and ````thpar````:
 ````
         ilin   = 0      iclin  = 0
-        ibarcl = 1      isalt  = 1      itemp  = 1
+        ibarcl = 1
+        isalt  = 1      shpar = 0.1
+        itemp  = 1      thpar = 0.1
 ````
-Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. We can also add surface mass-flux (evaporation/precipitation). In this case no rain file will be given so precipitation is not included. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section. Horizontal diffusivity 
+Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Maybe other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. We can also add surface mass-flux (evaporation/precipitation). In this case no rain file will be given so precipitation is not included. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section.
 ````
         ireib  = 2      czdef  = 36
         iwtype = 3      dragco = 2.5e-3
@@ -100,7 +102,6 @@ Next come the physics. The parametrizations for the bottom and surface momentum 
         ievap  = 1
 
         iturb  = 1
-        shpar  = 0.1    thpar = 0.1
 ````
 We complete the para section with simple numerics. We specify first-order upwind schemes for the horizontal and vertical momentum advection and second-order TVD schemes for the tracers, both in the horizontal and in the vertical. Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
 hlvmin```` of the full z-layer, it is reconized as too small and it will add the last layer to the layer
@@ -205,7 +206,7 @@ Finally we show how to postprocess the gauge files. Again ````shyelab```` create
 ````
 shyelab -split venlag.ext
 ````
-You can then visualize them with your favourite plotter. Here an example:
+You can then visualize them with your favourite plotter. Here we show an example:
 
 ![plotGauge_saltG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/f2cb32c9-d6d5-4d0d-8064-a703dabb6448)
 ![plotGauge_tempG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/0ee7ee3f-db8e-44b2-9191-7b2f144dace4)
