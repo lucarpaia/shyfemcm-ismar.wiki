@@ -21,10 +21,15 @@ cd venice_lagoon
 mkdir GRID
 mkdir INPUT
 ````
-In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````testcases```` directory. We can concentrate only on the simulation settings and the postprocessing. Please copy both the grid file and all input data files to the corresponding subdirectories:
+In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````testcases/examples/venice_lagoon```` directory. We can concentrate only on the simulation settings and the postprocessing. Please do a copy of the aforementioned directory, including the grid file, all input data files:
 ````
 cp /path/to/shyfem/testcases/examples/venice_lagoon/GRID/* GRID/.
 cp /path/to/shyfem/testcases/examples/venice_lagoon/INPUT/* INPUT/.
+````
+and the configuration files:
+````
+cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
+cp /path/to/shyfem/testcases/examples/venice_lagoon/apn_venice_lagoon.str .
 ````
 Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The mandatory executables that we need respectively to preprocess, run, postprocess and plot the results are the following:
 ````
@@ -58,11 +63,7 @@ The main task of this routine is the optimization of the internal numbering of t
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The minimal file is in ````testcases```` directory. Please copy the configuration file into the current test case directory:
-````
-cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
-````
-Let's have a look to it. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
 $title
         venice_lagoon
