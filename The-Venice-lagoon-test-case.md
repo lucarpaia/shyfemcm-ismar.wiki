@@ -193,7 +193,7 @@ shyplot -varid 12 layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ![Screenshot from 2024-06-24 11-54-19](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/ae1e9895-58e9-4604-9bdc-a20b8566be01)
 
 
-It can be useful to transfrom the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
+It can be useful to transform the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
 ````
 shyelab -outformat nc -reg 200 hydro.hydro.shy
 ````
@@ -205,7 +205,7 @@ Finally we show how to postprocess the gauge files. Again ````shyelab```` create
 ````
 shyelab -split venlag.ext
 ````
-You can then visualize them with your favourite plotter. Here we show some examples:
+You can then visualize them with your preferred plotter. Here we show some examples realized with python:
 
 ![plotGauge_saltG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/f2cb32c9-d6d5-4d0d-8064-a703dabb6448)
 ![plotGauge_tempG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/0ee7ee3f-db8e-44b2-9191-7b2f144dace4)
