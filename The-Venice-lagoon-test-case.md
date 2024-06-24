@@ -58,7 +58,7 @@ The main task of this routine is the optimization of the internal numbering of t
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. Please copy the configuration file into the test case directory:
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The minimal file is in ````testcases```` directory. Please copy the configuration file into the current test case directory:
 ````
 cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
 ````
