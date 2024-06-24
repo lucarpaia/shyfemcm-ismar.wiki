@@ -6,7 +6,7 @@ We will see how to create a minimal simulation for this limited-area model. We w
 
 No specific library is needed during the compilation. The standard options in the ````Rules.make```` file are fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the netcdf library installed somewhere in your system and then set ````NETCDF = true````, always in the ````Rules.make```` file. 
 
-## Organizing the test directory
+## Test directory and data
 
 Once you have compiled we create the test case in a separate folder. We create a few subdirectories to better organize the different files needed:
 ````
