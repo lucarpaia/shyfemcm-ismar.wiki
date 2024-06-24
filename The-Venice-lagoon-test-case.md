@@ -41,7 +41,7 @@ to visualize the mesh with the associated bathymetry:
 ````
 grid -fc7 GRID/venlag62.grd
 ````
-By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics. Eventually you can nicely plot the grid for your reports with the command:
+By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, we can appreciate that the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics. Eventually you can nicely plot the grid for your reports with the command:
 ````
 shyplot GRID/venlag62.grd 
 ````
