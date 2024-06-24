@@ -33,11 +33,15 @@ ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
 ln -s /path/to/shyfem/fembin/shyplot shyplot
 ````
-You can visualize the mesh with the associated bathymetry by running the ````grid```` command. 
+You can visualize the mesh with the associated bathymetry by running the ````grid```` command.
 ````
-grid -fc7 GRID/venlag.grd
+grid -fc7 GRID/venlag62.grd
 ````
-By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics.
+By clicking on each element you can read the bathymetry value. Although the resolution is quite coarse, the unstructured triangular grid is capable of representing the main channels of the lagoon that mainly affect the tidal dynamics. Next a pre-processing routine named ````shypre```` is used to generate the bas unformatted file from the grd formatted file. You can use it with the command:
+````
+shypre GRID/venlag62.grd
+````
+The main task of this routine is the optimization of the internal numbering of the nodes and elements.
 
 ## The configuration file
 
