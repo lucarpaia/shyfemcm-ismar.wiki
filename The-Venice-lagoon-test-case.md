@@ -4,7 +4,7 @@ We will see how to create a minimal simulation for this limited-area model. We w
 
 ## Compilation options
 
-No specific library is needed during the compilation. The standard options in the ````Rules.make```` file are fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the netcdf library installed somewhere in your system and then set ````NETCDF = true````, always in the ````Rules.make```` file. 
+No specific library is needed during the compilation. Thanks to the semi-implicit timestepping SHYFEM is quite fast so we do not need MPI for such a coarse resolution. The standard options in the ````Rules.make```` file are just fine. We will use the GOTM library, so assure that ````GOTM = true````. Although not strictly necessary, we will also show how to transform the output file to the netcdf format. In this case you need the netcdf library installed somewhere in your system and then set ````NETCDF = true````, always in the ````Rules.make```` file. 
 
 ## Test directory and data
 
