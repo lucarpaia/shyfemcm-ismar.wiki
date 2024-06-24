@@ -14,7 +14,7 @@ Append the result in ````NETCDFDIR```` in the ````Rules.make```` file.
 
 ## Test directory and data
 
-Once you have compiled we create the test case in a separate folder. We create a few subdirectories to better organize the different files needed:
+Once you have compiled we create the test case in a separate folder. We create a few subdirectories to better organize the different files needed. A test directory is created and then two subdirectories to store the grid files and the input data:
 ````
 mkdir venice_lagoon
 cd venice_lagoon
