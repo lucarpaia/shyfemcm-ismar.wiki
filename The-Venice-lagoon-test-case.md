@@ -139,3 +139,6 @@ the varid option specify the variable to be plot (1 stands for the free-surface,
 ````
 shyplot -varid 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
+Let's see the result:
+
+![Screenshot from 2024-06-24 09-45-38](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/cadf08eb-f253-4160-8132-d84f18287619)
