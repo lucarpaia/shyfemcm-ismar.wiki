@@ -150,10 +150,10 @@ $extra
         2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
 $end
 ````
-The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover ...
+The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover, short and longwave radiation is given.
 ````
 $name
-        wind   = 'INPUT/wind_noWind.dat'
+        wind   = 'INPUT/wind_lightBora.dat'
         qflux  = 'INPUT/heat_idealSummer.dat'
         gotmpa = 'INPUT/gotmturb.nml'
 $end
