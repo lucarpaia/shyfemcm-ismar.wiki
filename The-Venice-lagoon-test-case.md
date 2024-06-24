@@ -208,7 +208,4 @@ shyelab -split venlag.ext
 You can then visualize them with your preferred plotter. Here we show some examples realized with python:
 
 ![plotGauge_saltG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/f2cb32c9-d6d5-4d0d-8064-a703dabb6448)
-![plotGauge_tempG2](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/0ee7ee3f-db8e-44b2-9191-7b2f144dace4)
-
 ![plotGauge_saltG8](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/8df1376c-ae9a-40aa-87ce-666ae977a263)
-![plotGauge_tempG8](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/87ee1c14-256b-4a27-b0a9-47d985f6b3a5)
