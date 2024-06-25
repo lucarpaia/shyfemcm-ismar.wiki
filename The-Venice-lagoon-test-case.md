@@ -155,7 +155,7 @@ $bound3   ---- lido ----
         temp   = 25.0
 $end
 ````
-The next section equip the simulation with several gauge stations that can record the time seriel of all the variables computed by the model.  
+The next section equips the simulation with several gauge stations that can record the time-series of many the variables computed by the model. This section starts with extra and contains the array of the nodes where the gauge is placed.
 ````
 $extra
         2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
