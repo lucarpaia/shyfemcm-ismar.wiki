@@ -8,13 +8,13 @@ For this test, no specific library is needed for the compilation. Thanks to its 
 ````
 ldconfig -p | grep libnetcdff
 whereis libnetcdff
-locate libnetcdff.a
+locate libnetcdff
 ````
 Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then compile SHYFEM.
 
 ## Test directory and data
 
-Once you have compiled SHYFEM, we create the test case in a separate folder. We create a few subdirectories to better organize the different files needed. A test directory is created and then two subdirectories to store the grid files and the input data:
+Once you have compiled SHYFEM, we create a separate folder (this folder can be anywhere) that will contain the test-case. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data:
 ````
 mkdir venice_lagoon
 cd venice_lagoon
