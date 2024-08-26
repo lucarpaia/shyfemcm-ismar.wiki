@@ -119,7 +119,7 @@ We move to the initial conditions. For our small semi-enclosed basin forced at t
 ````
         salref = 30     temref = 25    
 ````
-#### Adavanced numerics
+#### Advanced numerical parameters
 
 We complete the para section with the numerics. The next are the numerical timestepping options, crucial for stability. An adaptive timestep is used with ````itsplt=2````. Remember that, in SHFYEM, both the horizontal viscous and advective terms are handled explicitly. Thus the adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. The Courant number is taken safely less then 1. Next come the weights of the semi-implicit scheme (the theta parameters in the standard theta-method for solving ODEs). The weights for the transport term in the continuity equation is ````azpar```` and the one for the pressure term in the momentum equations is ````ampar````. A zero weight value means explicit scheme (discouraged for stability), a value of one means an implicit scheme (discouraged for accuracy). We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There are other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter with ````atpar = 1.0```` (viscosity) and  ````adpar = 1.0```` (diffusivity). Regarding vertical advection, right now vertical advection of momentum is only handled explicit. We choose to discretize also the vertical advection of the tracers in an explicit fashion setting ````aapar = 0.0````:
 ````
