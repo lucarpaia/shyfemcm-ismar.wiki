@@ -50,7 +50,7 @@ By clicking on each element you can read the bathymetry value. Although the reso
 ````
 shyplot GRID/venlag62.grd 
 ````
-A pdf file namend ````plot.ps```` will be created. You can open it with the standard Document Viewer, Okular or Ghostscript, namely with one of the following:
+A pdf file namend ````plot.ps```` will be created. You can open it with the Document Viewer, Ghostscript or Okular, namely by typing one of the following commands:
 ````
 open GRID/plot.ps
 gs GRID/plot.ps
