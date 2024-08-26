@@ -118,7 +118,6 @@ Next come the physics. The parametrizations for the bottom and surface momentum 
 We move to the initial conditions. For our small semi-enclosed basin forced at the boundaries, the sea state will rapidly forget the initial state. Therefore the initial conditions, for a long-term integration will not play a crucial role. We initialized the water level and the current with a "lake at rest" state (constant water level and zero velocities). Nothing needs to be specified for the lake at rest. The tracers are initialized with constant values 
 ````
         salref = 30     temref = 25    
-&end
 ````
 #### Adavanced numerics
 
@@ -139,6 +138,7 @@ above.
 
         ilytyp = 3      hlvmin = 0.5
         nzadapt = 0
+&end
 ````
 
 ### The section ````levels````
