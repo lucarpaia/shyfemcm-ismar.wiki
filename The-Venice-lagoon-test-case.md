@@ -70,7 +70,7 @@ The main task of this routine is the optimization of the internal numbering of t
 
 We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
 
-### The section ````$title````
+### The section ````title````
 
 The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
@@ -81,7 +81,7 @@ $title
 $end
 ````
 
-### The para section
+### The section ````para````
 
 Next come the para section. We start by providing the initial and final dates of the simulation as well as the maximum timestep taken to 60 seconds.
 ````
@@ -138,7 +138,7 @@ We complete the para section with the initial conditions. For our small semi-enc
 &end
 ````
 
-### The levels section
+### The section ````levels````
 
 The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
 ````
@@ -148,7 +148,7 @@ $levels
 $end
 ````
 
-### The bound section
+### The section ````bound````
 
 Then comes the boundary conditions section. The Venice lagoon is connected to the open sea through three inlets, from south to north: the Chioggia, Malamocco and Lido inlet.  One section for each open boundary is necessary. The first row contains the array containing the node numbers that are part of the open boundary. The tide is imposed with a sinusoidal oscillation of the water level that mimics a M2 tide with a typical amplitude occurring in the north Adriatic Sea. Salinity and temperature values are also typical of the summer period in the north Adriatic:
 ````
@@ -174,7 +174,7 @@ $bound3   ---- lido ----
 $end
 ````
 
-### The extra section
+### The section ````extra````
 
 The next section equips the simulation with several gauge stations that can record the time-series of many the variables computed by the model. This section starts with extra and contains the array of the nodes where the gauge is placed.
 ````
@@ -183,7 +183,7 @@ $extra
 $end
 ````
 
-### The name section
+### The section ````name````
 
 The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover, short and longwave radiation is given.
 ````
