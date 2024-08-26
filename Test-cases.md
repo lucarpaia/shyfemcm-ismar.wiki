@@ -1,3 +1,3 @@
-Welcome to the shyfemcm-ismar wiki! This shows how to familiarise with SHYFEM starting from commented test-cases.
+Welcome to the shyfemcm-ismar wiki! This shows how to quickly familiarise with SHYFEM, starting from commented test-cases. The tests, commented step by step, should cover the main applications of the SHYFEM ocean model. You should choose a test based on your target applications, reproduce the test and play with the model, the physics and the numerics.
 
 We assume that you are already able to download and compile the model, although we will try comment also the compilation. For the compilation please see the manual in .
