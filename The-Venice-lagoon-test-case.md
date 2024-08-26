@@ -125,7 +125,7 @@ We complete the para section with the numerics. The numerical timestepping optio
 ````
         itsplt = 2      coumax = 0.9    idtsyn = '15m'
         ampar  = 0.60   azpar  = 0.60
-        atpar  = 1.0    adpar  = 0.
+        atpar  = 1.0    adpar  = 1.0
         aapar  = 0.
 ````
 In the momentum equation, first-order upwind schemes for the horizontal advection (````itlin = 0````) and vertical advection (````ihwadv = 1````) are the only choice available. For the tracers, we select second-order TVD schemes, both in the horizontal (````itvd   = 2````) and in the vertical (````itvdv   = 1````). Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
