@@ -139,7 +139,6 @@ For the tracers, we select second-order TVD schemes, both in the horizontal (```
 Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations.
 ````
         nadist = 3
-&end
 ````
 Finally we go the vertical layers discretization: ````nzadapt````  set a standard z-layer formulation. With z-layers we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
 hlvmin```` of the full z-layer, it is recognized as too small and it will add the last layer to the layer
