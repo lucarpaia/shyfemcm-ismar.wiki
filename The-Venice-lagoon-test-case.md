@@ -70,7 +70,7 @@ The main task of this routine is the optimization of the internal numbering of t
 
 We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
 
-### The title and grid section, ````$title````
+### The section ````$title````
 
 The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
