@@ -144,10 +144,6 @@ Finally we go the vertical layers discretization: ````nzadapt````  set a standar
 hlvmin```` of the full z-layer, it is recognized as too small and it will add the last layer to the layer
 above.
 ````
-        itlin = 0       ihwadv = 1
-        itvd   = 2      itvdv  = 1
-        nadist = 3
-
         ilytyp = 3      hlvmin = 0.5
         nzadapt = 0
 &end
