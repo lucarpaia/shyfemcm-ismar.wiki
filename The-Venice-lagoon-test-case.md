@@ -83,19 +83,13 @@ $end
 
 ### The section ````para````
 
-Next come the para section. We start by providing the initial and final dates of the simulation as well as the maximum timestep taken to 60 seconds.
+The para section specifies the simulation start and final time, the model, the physical and the numerical options.
+We start by providing the initial and final dates of the simulation as well as the maximum timestep taken to 60 seconds.
 ````
 &para
         date   = '2014-01-01'   time   = 0
         idt    = '1m'           idtmin = 0.1
         itanf  = '2014-01-01'   itend  = '2014-01-02'
-````
-The next are the numerical timestepping options, crucial for stability. An adaptive timestep is used with ````itsplt=2````. Remember that, in SHFYEM, both the horizontal viscous and advective terms are handled explicitly. Thus the adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. The Courant number is taken safely less then 1. Next come the weights of the semi-implicit scheme (the theta parameters in the standard theta-method for solving ODEs). The weights for the transport term in the continuity equation is ````azpar```` and the one for the pressure term in the momentum equations is ````ampar````. A zero weight value means explicit scheme (discouraged for stability), a value of one means an implicit scheme (discouraged for accuracy). We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There are other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter with ````atpar = 1.0```` (viscosity) and  ````adpar = 1.0```` (diffusivity). Regarding vertical advection, right now vertical advection of momentum is only handled explicit. We choose to discretize also the vertical advection of the tracers in an explicit fashion setting ````aapar = 0.0````:
-````
-        itsplt = 2      coumax = 0.9    idtsyn = '15m'
-        ampar  = 0.60   azpar  = 0.60
-        atpar  = 1.0    adpar  = 0.
-        aapar  = 0.
 ````
 Next we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
 ````
@@ -121,8 +115,18 @@ Next come the physics. The parametrizations for the bottom and surface momentum 
 
         iturb  = 1
 ````
-We move to the numerics. In the momentum equation, first-order upwind schemes for the horizontal advection (````itlin = 0````) and vertical advection (````ihwadv = 1````) are the only choice available. For the tracers, we select second-order TVD schemes, both in the horizontal (````itvd   = 2````) and in the vertical (````itvdv   = 1````). Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
-hlvmin```` of the full z-layer, it is reconized as too small and it will add the last layer to the layer
+
+$$$$ Adavanced numerics
+
+We move to the numerics. The next are the numerical timestepping options, crucial for stability. An adaptive timestep is used with ````itsplt=2````. Remember that, in SHFYEM, both the horizontal viscous and advective terms are handled explicitly. Thus the adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. The Courant number is taken safely less then 1. Next come the weights of the semi-implicit scheme (the theta parameters in the standard theta-method for solving ODEs). The weights for the transport term in the continuity equation is ````azpar```` and the one for the pressure term in the momentum equations is ````ampar````. A zero weight value means explicit scheme (discouraged for stability), a value of one means an implicit scheme (discouraged for accuracy). We take a single value for both, as in the original reference (Casulli and Cattani: Stability, accuracy and efficiency of a semi-implicit method for three-dimensional shallow water flow, Comput. Math. Appl, 1992) with a value slightly larger then 1/2. There are other two terms that may be "stiff" in a coastal simulation and they are the vertical advection and vertical viscosity/diffusivity. We discretize implicitly the latter with ````atpar = 1.0```` (viscosity) and  ````adpar = 1.0```` (diffusivity). Regarding vertical advection, right now vertical advection of momentum is only handled explicit. We choose to discretize also the vertical advection of the tracers in an explicit fashion setting ````aapar = 0.0````:
+````
+        itsplt = 2      coumax = 0.9    idtsyn = '15m'
+        ampar  = 0.60   azpar  = 0.60
+        atpar  = 1.0    adpar  = 0.
+        aapar  = 0.
+````
+In the momentum equation, first-order upwind schemes for the horizontal advection (````itlin = 0````) and vertical advection (````ihwadv = 1````) are the only choice available. For the tracers, we select second-order TVD schemes, both in the horizontal (````itvd   = 2````) and in the vertical (````itvdv   = 1````). Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations. Finally we go the vertical layers discretization where ````nzadapt````  set a standard z-layer formulation. In this case we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
+hlvmin```` of the full z-layer, it is recognized as too small and it will add the last layer to the layer
 above.
 ````
         itlin = 0       ihwadv = 1
