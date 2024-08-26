@@ -68,7 +68,11 @@ The main task of this routine is the optimization of the internal numbering of t
 
 ## The configuration file
 
-We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
+We have to prepare the configuration file that in SHYFEM has an extension ````.str````. A minimal file will be shown here, you can try to modify it and test different physics and numerics. 
+
+### The title section
+
+The configuration file should always start with a title section. Here we set a long name that describes the simulation and a shorter one. The latter is used to name the output files. The grid must be provided here:
 ````
 $title
         venice_lagoon
@@ -76,6 +80,9 @@ $title
         GRID/venlag62
 $end
 ````
+
+### The para section
+
 Next come the para section. We start by providing the initial and final dates of the simulation as well as the maximum timestep taken to 60 seconds.
 ````
 &para
@@ -130,6 +137,9 @@ We complete the para section with the initial conditions. For our small semi-enc
         salref = 30     temref = 25    
 &end
 ````
+
+### The levels section
+
 The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
 ````
 $levels
@@ -137,6 +147,9 @@ $levels
         12 14 16 20 24 28 32 36 40
 $end
 ````
+
+### The bound section
+
 Then comes the boundary conditions section. The Venice lagoon is connected to the open sea through three inlets, from south to north: the Chioggia, Malamocco and Lido inlet.  One section for each open boundary is necessary. The first row contains the array containing the node numbers that are part of the open boundary. The tide is imposed with a sinusoidal oscillation of the water level that mimics a M2 tide with a typical amplitude occurring in the north Adriatic Sea. Salinity and temperature values are also typical of the summer period in the north Adriatic:
 ````
 $bound1     ---- chioggia ----
@@ -160,12 +173,18 @@ $bound3   ---- lido ----
         temp   = 25.0
 $end
 ````
+
+### The extra section
+
 The next section equips the simulation with several gauge stations that can record the time-series of many the variables computed by the model. This section starts with extra and contains the array of the nodes where the gauge is placed.
 ````
 $extra
         2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
 $end
 ````
+
+### The name section
+
 The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover, short and longwave radiation is given.
 ````
 $name
