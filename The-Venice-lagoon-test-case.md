@@ -83,9 +83,12 @@ We start by providing the initial and final dates of the simulation:
         date   = '2014-01-01'   time   = 0
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
-An adaptive timestep is selected with ````itsplt=2````, which computes a variable timestep that is optimal for stability. In SHYFEM, both the horizontal viscous and non-linear advective terms are handled explicitly and may introduce computational instabilities. Thus the timestep will adjust based on the horizontal viscous and advective Courant number which has to be taken safely less then 1. We specify as well the timestep range within reasonable maximal (````idt````) and minimal (````idtmin````) values: 
+An adaptive timestep is selected with ````itsplt=2````, which computes a variable timestep that is optimal for stability. In SHYFEM, both the horizontal viscous and non-linear advective terms are handled explicitly and may introduce computational instabilities. Thus the timestep will adjust based on the horizontal viscous and advective Courant number which has to be taken safely less then 1.
 ````
-        itsplt = 2              coumax = 0.9           idtsyn = '15m'     
+        itsplt = 2              coumax = 0.9           idtsyn = '15m'
+````
+We specify as well the timestep range within reasonable maximal (````idt````) and minimal (````idtmin````) values. The maximum timestep is fixed to one minute. The minimal value is kept very small in order to act as a smooth exit in case of a simulation blow up. In fact, if the the computed timestep is lower then 0.1s (for such resolution, it corresponds to velocity of hundreds of m/s) the simulation will exit smoothly with an error message.
+````
         idt    = '1m'           idtmin = 0.1
 ````
 Next we move to the outputs frequency. Since the output files may become very large, we can start to write them after a certain date and with a certain frequency prescribed by the user. Please note that the suffix ````out```` refers to hydrodynamics output file, ````ext```` refers to the pointwise gauge stations, and ````con```` refers to tracer output file:
