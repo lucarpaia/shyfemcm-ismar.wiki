@@ -226,7 +226,11 @@ We can quickly plot the solution with the ````shyplot```` command. Let's have a 
 ````
 shyplot -h
 ````
-the ````varid```` option specify the variable to be plot (1 stands for the free-surface, 2 for the velocity). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
+and
+````
+shyplot -info venlag.hydro.shy
+````
+the ````varid```` option specify the variable to be plot. ````varid=1```` stands for the free-surface, ````varid=1```` for the velocity, you can check other correspondences from the above ````-info```` command). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
 ````
 shyplot -varid 2 -layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
@@ -245,7 +249,7 @@ shyplot -varid 12 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
 
 It can be useful to transform the SHYFEM output file to the NETCDF format. For now it is only supported the regular NETCDF one. You can use the ````shyelab```` command with ````-outformat nc````. SHYFEM works on an unstructured grid and an interpolation on a regular grid is mandatory at this point. The resolution of the regular output grid is set with ````-reg 200````, in this case 200 m, which is a compromise between accuracy and size of the output file. Run the following:
 ````
-shyelab -outformat nc -reg 200 hydro.hydro.shy
+shyelab -outformat nc -reg 200 venlag.hydro.shy
 ````
 and check that a file named ````out.nc```` is created. Similarly we can create a netcdf for the salinity:
 ````
