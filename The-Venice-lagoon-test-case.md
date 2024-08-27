@@ -31,9 +31,8 @@ and the configuration files:
 cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
 cp /path/to/shyfem/testcases/examples/venice_lagoon/apn_venice_lagoon.str .
 ````
-Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The mandatory executables that we need respectively to preprocess, run, postprocess and plot the results are the following:
+Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The mandatory executables that we need respectively to run, postprocess and plot the results are the following:
 ````
-ln -s /path/to/shyfem/fembin/shypre shypre
 ln -s /path/to/shyfem/fembin/shyfem shyfem
 ln -s /path/to/shyfem/fembin/shyelab shyelab
 ln -s /path/to/shyfem/fembin/shyplot shyplot
@@ -59,12 +58,6 @@ okular GRID/plot.ps
 
 ![Screenshot from 2024-06-24 10-45-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/19fbd454-df79-488b-b952-2a12847b0e73)
 
-
-Next a pre-processing routine named ````shypre```` is used to generate the bas unformatted file from the grd formatted file. You can use it with the command:
-````
-shypre GRID/venlag62.grd
-````
-The main task of this routine is the optimization of the internal numbering of the nodes and elements.
 
 ## The configuration file
 
