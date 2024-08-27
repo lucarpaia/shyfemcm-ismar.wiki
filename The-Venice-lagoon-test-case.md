@@ -187,10 +187,16 @@ $end
 
 ### The section ````extra````
 
-The next section equips the simulation with several gauge stations that can record the time-series of many the variables computed by the model. This section starts with extra and contains the array of the nodes where the gauge is placed.
+The next section equips the simulation with several gauge stations that can record the time-series of the water height, currents, temperature and salinity. This section contains the array of the nodes where the gauge is placed. Additionally a string with the description of the node can be added:
 ````
 $extra
-        2750 2449 19  919  533  1385 936  2174 2032 3140 3342 4086 4343 3971
+        2750   '1_Bocca_di_Porto_Lido'
+        2449   '2_Punta_della_salute'
+        2174   '3_Fusina'
+        2032   '4_Poveglia' 
+        3140   '5_Sant_Erasmo' 
+        3342   '6_Treporti' 
+        3971   '7_Le_Saline' 
 $end
 ````
 
