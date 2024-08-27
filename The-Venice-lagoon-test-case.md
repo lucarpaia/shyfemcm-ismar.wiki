@@ -87,7 +87,7 @@ An adaptive timestep is selected with ````itsplt=2````, which computes a variabl
 ````
         itsplt = 2              coumax = 0.9           idtsyn = '15m'
 ````
-We specify as well the timestep range within reasonable maximal (````idt````) and minimal (````idtmin````) values. The maximum timestep is fixed to one minute. The minimal value is kept very small in order to act as a smooth exit in case of a simulation blow up. In fact, if the the computed timestep is lower then 0.1s (for such resolution, it corresponds to velocity of hundreds of m/s) the simulation will exit smoothly with an error message.
+We specify as well the timestep range within reasonable maximal (````idt````) and minimal (````idtmin````) values. The maximum timestep is fixed to one minute. The minimal value is kept very small in order to act as a smooth exit in case of a simulation blow up. In this case, if the computed timestep is lower then 0.1s (for such resolution, it corresponds to a current with velocity of hundreds of m/s) the simulation will exit smoothly with an error message instead of exiting with other errors more difficult to track.
 ````
         idt    = '1m'           idtmin = 0.1
 ````
