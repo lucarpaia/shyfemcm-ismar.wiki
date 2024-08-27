@@ -187,7 +187,7 @@ $end
 
 ### The section ````extra````
 
-The next section equips the simulation with several gauge stations that can record the time-series of the water height, currents, temperature and salinity. This section contains the array of the nodes where the gauge is placed. Additionally a string with the description of the node can be added:
+The next section equips the simulation with several gauge stations that can record the time-series of the water height, currents, temperature and salinity. This section contains the array of the nodes where the gauge is placed. Additionally a string with the description of the node can be added. We use an ordered numbering plus the name of the location:
 ````
 $extra
         2750   '1_Bocca_di_Porto_Lido'
