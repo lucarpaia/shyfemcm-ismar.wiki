@@ -90,7 +90,7 @@ We start by providing the initial and final dates of the simulation:
         date   = '2014-01-01'   time   = 0
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
-An adaptive timestep is selected with ````itsplt=2````, which assures the optimal timestep for stability. Remember that, in SHYFEM, both the horizontal viscous and advective terms are handled explicitly. Thus the adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. The Courant number is taken safely less then 1. We also select the timestep range specifying a maximum and minimal timstep:
+An adaptive timestep is selected with ````itsplt=2````, which assures the optimal timestep for stability. Remember that, in SHYFEM, both the horizontal viscous and advective terms are handled explicitly. Thus the adaptive timestep will adjust based on an horizontal viscous and advective CFL condition. For safety we must also select the a reasonable timestep range specifying a maximum and minimal timstep. The Courant number is taken safely less then 1:
 ````
         itsplt = 2              coumax = 0.9           idtsyn = '15m'     
         idt    = '1m'           idtmin = 0.1
