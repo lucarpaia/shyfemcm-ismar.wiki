@@ -14,23 +14,13 @@ Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then comp
 
 ## Test directory and data
 
-Once you have compiled SHYFEM, we create a separate folder (this folder can be anywhere) that will contain the test-case. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data:
+Once you have compiled SHYFEM, we create a separate folder (this folder can be anywhere) that will contain the test-case. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data. The test-cases that are available when you download SHYFEM in ````testcases/examples```` are already organized with such this tree. We just copy the correct test folder:
 ````
-mkdir venice_lagoon
+cp testcases/examples/venice_lagoon my/path/for/the/tests
 cd venice_lagoon
-mkdir GRID
-mkdir INPUT
 ````
-In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````testcases/examples/venice_lagoon```` directory. We can concentrate only on the simulation settings and the postprocessing. Please do a copy of the aforementioned directory, including the grid file, all input data files:
-````
-cp /path/to/shyfem/testcases/examples/venice_lagoon/GRID/* GRID/.
-cp /path/to/shyfem/testcases/examples/venice_lagoon/INPUT/* INPUT/.
-````
-and the configuration files:
-````
-cp /path/to/shyfem/testcases/examples/venice_lagoon/venlag.str .
-cp /path/to/shyfem/testcases/examples/venice_lagoon/apn_venice_lagoon.str .
-````
+In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````GRID```` and ````INPUT```` directory. We can concentrate only on the simulation settings and the postprocessing. Please check that the grid file and all input data files have been copied. You should see also the configuration files:
+````venlag.str```` and two more files that are needed to tune the postpocessing. 
 Concerning the executable, either you have the SHYFEM executable commands already available from anywhere in your system or you can do a symbolic link to them. The mandatory executables that we need respectively to run, postprocess and plot the results are the following:
 ````
 ln -s /path/to/shyfem/fembin/shyfem shyfem
