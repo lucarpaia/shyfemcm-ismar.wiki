@@ -87,7 +87,7 @@ An adaptive timestep is selected with ````itsplt=2````, which computes a variabl
 
 $\Delta t\le\frac{CFL}{\frac{|\boldsymbol{u}|}{\Delta x}+\frac{2\nu}{\Delta x^2}}$
 
-with $\Delta t$ the timestep, $\Delta x$ the horizontal resolution, $\boldsymbol{u}$ the current velocity, $\nu$ the horizonatal viscosity. The Courant number which has to be taken safely less then 1:
+with $\Delta t$ the timestep, $\Delta x$ the horizontal resolution, $\boldsymbol{u}$ the current velocity, $\nu$ the horizonatal viscosity. For finite elements, due to the triangular grid, this expression is slightly more complicated. The Courant number has to be taken safely less then 1:
 ````
         itsplt = 2              coumax = 0.9           idtsyn = '15m'
 ````
