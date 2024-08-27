@@ -83,11 +83,11 @@ We start by providing the initial and final dates of the simulation:
         date   = '2014-01-01'   time   = 0
         itanf  = '2014-01-01'   itend  = '2014-01-02'
 ````
-An adaptive timestep is selected with ````itsplt=2````, which computes a variable timestep that is optimal for stability. In SHYFEM, both the horizontal viscous and non-linear advective terms are handled explicitly and may introduce computational instabilities. Thus the timestep will adjust based on the horizontal viscous and advective Courant number $CFL$. For finite difference methods such a Courant condition reads: 
+An adaptive timestep is selected with ````itsplt=2````, which computes a variable timestep that is optimal for stability. In SHYFEM, both the horizontal viscous and non-linear advective terms are handled explicitly and may introduce computational instabilities. Thus the timestep will adjust based on the horizontal viscous and advective Courant number, called here $CFL$. For finite difference methods such a Courant condition reads: 
 
 $\Delta t\le\frac{CFL}{\frac{|\boldsymbol{u}|}{\Delta x}+\frac{2\nu}{\Delta x^2}}$
 
-with $\Delta t$ the timestep, $\Delta x$ the horizontal resolution, $CFL$ the Courant number which has to be taken safely less then 1, $\boldsymbol{u}$ the current velocity, $\nu$ the horizonatal viscosity.
+with $\Delta t$ the timestep, $\Delta x$ the horizontal resolution, $\boldsymbol{u}$ the current velocity, $\nu$ the horizonatal viscosity. The Courant number which has to be taken safely less then 1:
 ````
         itsplt = 2              coumax = 0.9           idtsyn = '15m'
 ````
