@@ -108,6 +108,10 @@ We move to the model, with a series of parameters that activate/deactivate certa
         isalt  = 1      shpar = 0.1
         itemp  = 1      thpar = 0.1
 ````
+We take care of adding the ````nadist```` parameter that tells SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations.
+````
+        nadist = 3
+````
 Next come the physics. The parametrizations for the bottom and surface momentum forcing are first selected. ````ireib```` specifies the bottom friction formulation (2 correspond the Manning/Strickler formula with ````czdef```` the Strickler number). Note that other bottom friction formulations are more appropriate for a three-dimensional model. The next line is for the surface wind stress formulation. With ````iwtype````, the standard bulk formula is used with drag coefficient set by ````dragco````. Since we have included also the temperature, the parametrization for the surface heat fluxes must be fixed, we select the COARE3 formula with ````iheat=6````. The atmospheric state (wind speed, air temperature, etc...) must be given in order to compute the bulk formulas. This is done in a separate text file but this is left to a forcing data section that we will see later. We can also add surface mass-flux (evaporation/precipitation). In this case no rain file will be given so precipitation is not included. The vertical viscosity/diffusivity are computed with the well-known GOTM turbulence model (````iturb  = 1````), which is the state of the art available in SHYFEM. The GOTM scheme need a configuration file which is also given in the data section.
 ````
         ireib  = 2      czdef  = 36
@@ -138,10 +142,6 @@ In the momentum equation, first-order upwind schemes for the horizontal advectio
 For the tracers, we select an upwind scheme in the horizontal (````itvd   = 0````) and a second-order TVD schemes in the vertical (````itvdv   = 1````).
 ````
         itvd   = 0      itvdv  = 1
-````
-Next the ````nadist```` parameter tell SHYFEM to not compute the non-linear terms in the momentum equation close to the open boundaries because instabilities may occur. Here in the first three elements next to the lagoon inlet we consider the linearized equations.
-````
-        nadist = 3
 ````
 Finally we go the vertical layers discretization: ````nzadapt````  set a standard z-layer formulation. With z-layers we must pay attention to have always a first layer sufficiently thick to mantain a with positive thickness all along the simulation. With z-layer the bottom is poorly represented with a staircase approximation. With ````ilytyp=3```` SHYFEM uses the so-called "partial steps" representation. Basically, if the last layer thickness is smaller than ````
 hlvmin```` of the full z-layer, it is recognized as too small and it will add the last layer to the layer
