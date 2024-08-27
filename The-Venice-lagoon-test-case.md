@@ -205,7 +205,7 @@ $end
 
 ### The section ````name````
 
-The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover, short and longwave radiation is given.
+The last section is to set external files containing forcing data. Two files are necessary for the surface momentum/heat parametrizations. In the first line we set the wind time-series. In the second file the air-tempearture, cloud-cover, short and longwave radiation is given. The third file is a configuration file for the turbulence scheme GOTM:
 ````
 $name
         wind   = 'INPUT/wind_lightBora.dat'
