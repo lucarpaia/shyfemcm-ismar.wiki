@@ -250,7 +250,7 @@ shyelab -outformat nc -reg 200 venlag.hydro.shy
 ````
 and check that a file named ````out.nc```` is created. Similarly we can create a netcdf for the salinity:
 ````
-shyelab -outformat nc -reg 200 ts.hydro.shy
+shyelab -outformat nc -reg 200 venlag.ts.shy
 ````
 Finally we show how to postprocess the gauge files. Again ````shyelab```` creates you text file with the solution recorderd at the different stations: 
 ````
