@@ -77,8 +77,8 @@ The para section specifies the simulation start/final time, the timestep, all th
 We start by providing the initial and final dates of the simulation:
 ````
 &para
-        date   = '2014-01-01'   time   = 0
-        itanf  = '2014-01-01'   itend  = '2014-01-02'
+        date   = '2014-08-01'   time   = 0
+        itanf  = '2014-08-01'   itend  = '2014-08-02'
 ````
 An adaptive timestep is selected with ````itsplt=2````, which computes a variable timestep that is optimal for stability. In SHYFEM, both the horizontal viscous and non-linear advective terms are handled explicitly and may introduce computational instabilities. Thus the timestep will adjust based on the horizontal viscous and advective Courant number, called here $CFL$. For finite difference methods such a Courant condition reads: 
 
