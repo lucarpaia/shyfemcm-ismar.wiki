@@ -17,7 +17,7 @@ Append the result to ````NETCDFDIR```` in the ````Rules.make```` file. Then comp
 Once you have compiled SHYFEM, we create a separate folder (this folder can be anywhere) that will contain the test-case. We create a few subdirectories to better organize the files. A test directory is created and then two subdirectories to store the grid files and the input data. The test-cases that are available when you download SHYFEM in ````testcases/examples```` are already organized with such a tree. We just copy the correct test folder:
 ````
 cp -r testcases/examples/venice_lagoon my/path/for/the/tests
-cd venice_lagoon
+cd my/path/for/the/tests/venice_lagoon
 ````
 In this first tutorial we do not learn how to create the mesh and the input data. This is left to further tutorials. Instead both the grid and the data files are provided in the ````GRID```` and ````INPUT```` directories. We can concentrate only on the simulation settings and the postprocessing. Please check that the grid file and all input data files have been copied. You should see also the configuration files:
 ````venlag.str```` that tune the simulation and ````apn_venice_lagoon```` that tune the postpocessing. 
