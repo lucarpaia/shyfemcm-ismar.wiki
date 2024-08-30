@@ -151,7 +151,7 @@ above.
 
 ### The section ````levels````
 
-The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we increase the resolution with the depth.
+The next section is the level one. Here we specify the z-vertical grid. Most of the channels are less the 10 m deep, although there is a very deep point close to the Malamocco inlet that reach 40 m. We select a vertical resolution is of 1 m in the first 10 m, then we decrease the resolution with the depth.
 ````
 $levels
         1 2 3 4 5 6 8 10 
