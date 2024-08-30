@@ -42,9 +42,9 @@ shyplot GRID/venlag62.grd
 ````
 A pdf file namend ````plot.ps```` will be created. You can open it with the Document Viewer, Ghostscript or Okular, namely by typing one of the following commands:
 ````
-open GRID/plot.ps
-gs GRID/plot.ps
-okular GRID/plot.ps
+open plot.ps
+gs plot.ps
+okular plot.ps
 ````
 
 ![Screenshot from 2024-06-24 10-45-40](https://github.com/lucarpaia/shyfemcm-ismar/assets/39189053/19fbd454-df79-488b-b952-2a12847b0e73)
