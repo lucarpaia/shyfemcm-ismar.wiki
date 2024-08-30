@@ -227,7 +227,7 @@ and
 ````
 shyplot -info venlag.hydro.shy
 ````
-the ````varid```` option specifies the variable to be plot. ````varid=1```` stands for the free-surface, ````varid=1```` for the velocity, you can check other correspondences from the above ````-info```` command). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
+the ````varid```` option specifies the variable to be plot. ````varid=1```` stands for the free-surface, ````varid=2```` for the velocity (you can check other correspondences from the above ````-info```` command). The ````layer```` option is for the layer to plot. We would like to plot sea surface fields and thus we select 1. The last file ````apn_venice_lagoon.str```` allows to fine tuning the plot (colorbar, plot area, thicks etc ...). We provide a standard one which use the rainbow colorbar for the velocity, viridis colorbar for the salinity and inferno colorbar for the temperature field.
 ````
 shyplot -varid 2 -layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
