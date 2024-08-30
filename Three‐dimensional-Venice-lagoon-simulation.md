@@ -231,7 +231,7 @@ the ````varid```` option specifies the variable to be plot. ````varid=1```` stan
 ````
 shyplot -varid 2 -layer 1 venlag.hydro.shy  apn_venice_lagoon.str
 ````
-A pdf plot.ps is created. You can open it and visualize the result! Similarly we can plot salinity and temperature fields.
+A plot.ps file is created as shown before. You can open it and visualize the result! Similarly we can plot salinity and temperature fields. Note that if another plot.ps file is present in the folder, it will be overwritten.
 ````
 shyplot -varid 11 -layer 1 venlag.ts.shy  apn_venice_lagoon.str
 ````
